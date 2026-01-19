@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>श्री बाबा रामदेव गौशाला - लूणकरणसर</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Hind:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --saffron: #FF9933;
+            --deep-saffron: #D77A28;
+            --cream: #FFF8E7;
+            --brown: #8B4513;
+            --gold: #DAA520;
+            --dark-green: #2F5233;
+            --light-green: #90EE90;
+        }
+
+        body {
+            font-family: 'Hind', sans-serif;
+            background: linear-gradient(135deg, var(--cream) 0%, #FFE4B5 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--saffron) 0%, var(--deep-saffron) 100%);
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '🕉️';
+            position: absolute;
+            font-size: 200px;
+            opacity: 0.1;
+            top: -50px;
+            right: -30px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        h1 {
+            font-family: 'Tiro Devanagari Hindi', serif;
+            font-size: 2.8rem;
+            color: white;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+            margin-bottom: 0.5rem;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { 
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .subtitle {
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 300;
+            animation: fadeIn 1s ease-out 0.3s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .quote-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+            border-left: 5px solid var(--gold);
+            animation: slideIn 0.8s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .quote {
+            font-family: 'Tiro Devanagari Hindi', serif;
+            font-size: 1.5rem;
+            color: var(--brown);
+            font-style: italic;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .quote-author {
+            text-align: right;
+            color: var(--deep-saffron);
+            font-weight: 600;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+
+        .gallery-item {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: scaleIn 0.6s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .gallery-item:nth-child(1) { animation-delay: 0.1s; }
+        .gallery-item:nth-child(2) { animation-delay: 0.2s; }
+        .gallery-item:nth-child(3) { animation-delay: 0.3s; }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.25);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .donation-section {
+            background: linear-gradient(135deg, white 0%, #FFF8DC 100%);
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            margin: 3rem 0;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            border: 3px solid var(--gold);
+        }
+
+        .section-title {
+            font-family: 'Tiro Devanagari Hindi', serif;
+            font-size: 2.2rem;
+            color: var(--deep-saffron);
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .donation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .donation-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .donation-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .donation-card h3 {
+            color: var(--brown);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .qr-code {
+            max-width: 280px;
+            margin: 0 auto;
+            border: 5px solid var(--saffron);
+            border-radius: 10px;
+            padding: 10px;
+            background: white;
+        }
+
+        .qr-code img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .bank-details {
+            background: var(--cream);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+            text-align: left;
+        }
+
+        .bank-details p {
+            margin: 0.5rem 0;
+            font-size: 1.05rem;
+        }
+
+        .bank-details strong {
+            color: var(--deep-saffron);
+            display: inline-block;
+            min-width: 150px;
+        }
+
+        .whatsapp-section {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
+            margin: 3rem 0;
+            text-align: center;
+            color: white;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .whatsapp-section h2 {
+            font-family: 'Tiro Devanagari Hindi', serif;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .whatsapp-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .whatsapp-qr {
+            max-width: 200px;
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+        }
+
+        .whatsapp-qr img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .whatsapp-link {
+            display: inline-block;
+            background: white;
+            color: #128C7E;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .whatsapp-link:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        }
+
+        .donor-form-section {
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            margin: 3rem 0;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            color: var(--brown);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 1.05rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 0.8rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Hind', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--saffron);
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--saffron) 0%, var(--deep-saffron) 100%);
+            color: white;
+            padding: 1rem 3rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 2rem;
+            box-shadow: 0 5px 20px rgba(255, 153, 51, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(255, 153, 51, 0.5);
+        }
+
+        .contact-section {
+            background: linear-gradient(135deg, var(--dark-green) 0%, #1a3a1f 100%);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            margin: 3rem 0;
+        }
+
+        .contact-section h2 {
+            font-family: 'Tiro Devanagari Hindi', serif;
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .contact-item {
+            background: rgba(255,255,255,0.1);
+            padding: 1.5rem;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-item h3 {
+            color: var(--light-green);
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .contact-item p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .location-btn {
+            display: inline-block;
+            background: var(--saffron);
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 15px rgba(255, 153, 51, 0.3);
+        }
+
+        .location-btn:hover {
+            background: var(--deep-saffron);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255, 153, 51, 0.5);
+        }
+
+        .footer {
+            background: var(--brown);
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 3rem;
+        }
+
+        .footer p {
+            font-size: 1.1rem;
+        }
+
+        .success-message {
+            display: none;
+            background: #4CAF50;
+            color: white;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .quote {
+                font-size: 1.2rem;
+            }
+
+            .donation-grid,
+            .form-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .whatsapp-content {
+                gap: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1> श्री बाबा रामदेव गौशाला </h1>
+        <p class="subtitle">गाय हमारी माता है, गौ सेवा ही सबसे बड़ा धर्म है</p>
+    </header>
+
+    <div class="container">
+        <!-- Quote Section -->
+        <section class="quote-section">
+            <p class="quote">"गावो विश्वस्य मातरः"</p>
+            <p class="quote-author">— वेद</p>
+        </section>
+
+        <section class="quote-section">
+            <p class="quote">"जो गौ माता की सेवा करता है, वह सभी देवताओं की पूजा करता है"</p>
+        </section>
+
+        <section class="quote-section">
+            <p class="quote">"गाय के चरणों में ही स्वर्ग है। गौ सेवा से बड़ा कोई पुण्य नहीं।"</p>
+            <p class="quote-author">— श्रीमद् भगवद्गीता</p>
+        </section>
+
+ <!-- Donation Section -->
+        <section class="donation-section">
+            <h2 class="section-title">💰 दान करें 💰</h2>
+            <p style="text-align: center; font-size: 1.2rem; color: var(--brown); margin-bottom: 2rem;">
+                आपका छोटा सा योगदान भी गौ माता की सेवा में बहुत बड़ा है
+            </p>
+
+            <div class="donation-grid">
+                <div class="donation-card">
+                    <h3>📱 QR कोड से दान करें</h3>
+                    <div class="qr-code">
+                        <img src="payment-qr.png" alt="Payment QR Code">
+                    </div>
+                    <p style="margin-top: 1rem; color: var(--brown);">किसी भी UPI ऐप से स्कैन करें</p>
+                </div>
+
+                <div class="donation-card">
+                    <h3>🏦 बैंक विवरण</h3>
+                    <div class="bank-details">
+                        <p><strong>बैंक:</strong> State Bank of India</p>
+                        <p><strong>खाता धारक:</strong> Shree Baba Ramdev Gau Sewa Samiti Loonkaransar</p>
+                        <p><strong>खाता संख्या:</strong> 41657795404</p>
+                        <p><strong>IFSC कोड:</strong> SBIN0031416</p>
+						<p><strong>UPI ID:</strong> 9414430767@sbi</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Donor Form Section -->
+        <section class="donor-form-section">
+            <h2 class="section-title">✍️ दानदाता विवरण ✍️</h2>
+            <p style="text-align: center; color: var(--brown); margin-bottom: 1rem;">
+                (निम्नलिखित जानकारी देने की कृपा करे)
+            </p>
+			
+			<!-- FORM WITH EMAIL INTEGRATION -->
+            <form action="https://formsubmit.co/ramdevgaushalalks@gmail.com" method="POST">
+                <!-- FormSubmit Configuration -->
+                <input type="hidden" name="_subject" value="नया दानदाता विवरण - श्री बाबा रामदेव गौशाला">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_template" value="table">
+                <input type="text" name="_honey" style="display:none">
+
+            <form id="donorForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="name">दानदाता का नाम</label>
+                        <input type="text" id="name" name="name" placeholder="आपका नाम">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mobile">मोबाइल नंबर</label>
+                        <input type="tel" id="mobile" name="mobile" placeholder="10 अंकों का मोबाइल नंबर">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">ईमेल</label>
+                        <input type="email" id="email" name="email" placeholder="your@email.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="aadhar">दान राशि</label>
+                        <input type="text" id="aadhar" name="aadhar" placeholder="दान राशि">
+                    </div>
+					<div class="form-group">
+                        <label for="aadhar">transation id</label>
+                        <input type="text" id="aadhar" name="aadhar" placeholder="transation id">
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-top: 1.5rem;">
+                    <label for="address">पता</label>
+                    <textarea id="address" name="address" rows="3" placeholder="आपका पूरा पता"></textarea>
+                </div>
+
+                <div style="text-align: center;">
+                    <button type="submit" class="submit-btn">जानकारी सबमिट करें</button>
+                </div>
+
+                <div id="successMessage" class="success-message">
+                    धन्यवाद! आपकी जानकारी प्राप्त हो गई है। 🙏
+                </div>
+            </form>
+        </section>
+
+        <!-- Gallery Section -->
+        <h2 class="section-title" style="margin-top: 3rem;">📸 गौशाला की झलकियाँ 📸</h2>
+        <div class="gallery">
+            <div class="gallery-item">
+                <img src="krishna-cow.jpg" alt="श्री कृष्ण और गौ माता">
+            </div>
+            <div class="gallery-item">
+                <img src="gaushala-cow.jpg" alt="गौशाला की गाय">
+            </div>
+			<div class="gallery-item">
+                <img src="3.jpg" alt="श्री कृष्ण और गौ माता">
+            </div>
+			<div class="gallery-item">
+                <img src="1.jpg" alt="गौशाला की गाय">
+            </div>
+			<div class="gallery-item">
+                <img src="2.jpg" alt="गौशाला की गाय">
+            </div>
+			<div class="gallery-item">
+                <img src="6.jpg" alt="गौशाला की गाय">
+            </div>
+			<div class="gallery-item">
+                <img src="7.jpg" alt="गौशाला की गाय">
+            </div>
+			<div class="gallery-item">
+                <img src="8.jpg" alt="गौशाला की गाय">
+            </div>
+			<div class="gallery-item">
+                <img src="9.jpg" alt="गौशाला की गाय">
+            </div>
+			<div class="gallery-item">
+                <img src="4.jpg" alt="गौशाला की गाय">
+            </div>
+			<div class="gallery-item">
+                <img src="5.jpg" alt="गौशाला की गाय">
+            </div>
+        </div>
+
+        <!-- WhatsApp Section -->
+        <section class="whatsapp-section">
+            <h2>📱 WhatsApp ग्रुप से जुड़ें 📱</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 2rem;">गौशाला की गतिविधियों से जुड़े रहें</p>
+            
+            <div class="whatsapp-content">
+                <div class="whatsapp-qr">
+                    <img src="whatsapp-qr.png" alt="WhatsApp Group QR">
+                </div>
+                <a href="https://chat.whatsapp.com/FmMvSMBni7W0tmDDBRrxdS" class="whatsapp-link" target="_blank">
+                    ग्रुप ज्वाइन करें →
+                </a>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact-section">
+            <h2>📞 संपर्क करें 📞</h2>
+            
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <h3>अध्यक्ष</h3>
+                    <p>जेठमल जी मुंधड़ा</p>
+                    <p>📱 9414430767</p>
+                </div>
+
+                <div class="contact-item">
+                    <h3>गौसेवक</h3>
+                    <p>नितिक लखोटिया</p>
+                    <p>📱 7043485907</p>
+                </div>
+
+                <div class="contact-item">
+                    <h3>ईमेल</h3>
+                    <p>📧 ramdevgaushalalks@gmail.com</p>
+                </div>
+
+                <div class="contact-item">
+                    <h3>पता</h3>
+                    <p>📍 श्री बाबा रामदेव गौ सेवा समिति</p>
+                    <p>कालवास रोड़, लूणकरणसर</p>
+                    <p>जिला बीकानेर, 334603</p>
+                    <a href="https://goo.gl/maps/ZqLVefSGCV46DER46" target="_blank" class="location-btn">
+                        📍 Google Maps पर देखें
+                    </a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <p>🕉️ जय गौ माता 🕉️</p>
+		<p>रजि. संख्या: COOP/2022/BIKANER/202015</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem;">© 2025 श्री बाबा रामदेव गौशाला, लूणकरणसर</p>
+    </footer>
+
+    <script>
+        // Form submission handler
+        document.getElementById('donorForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = {
+                name: document.getElementById('name').value,
+                mobile: document.getElementById('mobile').value,
+                email: document.getElementById('email').value,
+                aadhar: document.getElementById('aadhar').value,
+                address: document.getElementById('address').value
+            };
+
+            // Here you would normally send the data to a server
+            // For now, we'll just show a success message and log to console
+            console.log('Donor Details:', formData);
+
+            // Show success message
+            document.getElementById('successMessage').style.display = 'block';
+
+            // Clear form
+            this.reset();
+
+            // Hide success message after 5 seconds
+            setTimeout(function() {
+                document.getElementById('successMessage').style.display = 'none';
+            }, 5000);
+        });
+
+        // Smooth scroll animation for internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add entrance animations on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(20px)';
+            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
